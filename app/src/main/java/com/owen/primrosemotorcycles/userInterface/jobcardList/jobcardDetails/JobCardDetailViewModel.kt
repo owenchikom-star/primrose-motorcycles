@@ -21,7 +21,7 @@ import javax.inject.Inject
 class JobCardDetailViewModel @Inject constructor(
     private val dao: JobCardDao,
     private val sparePartDao: SparePartDao,
-    private val firestore: FirebaseFirestore
+    private val firestore: FirebaseFirestore? = null
 ) : ViewModel() {
 
     private val _jobId = MutableStateFlow("")

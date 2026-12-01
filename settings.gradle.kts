@@ -22,6 +22,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "primrose motorcycles"
+rootProject.name = "primrose-motorcycles"
 include(":app")
- 
+include(":shared")

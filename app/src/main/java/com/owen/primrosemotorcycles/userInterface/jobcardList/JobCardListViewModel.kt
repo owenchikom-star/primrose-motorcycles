@@ -126,11 +126,11 @@ class JobCardListViewModel @Inject constructor(
     val sparePartDao: SparePartDao,
     val checkupDao: CheckupDao,
     val firestore: FirebaseFirestore,
-    @ApplicationContext val context: Context
+    @param:ApplicationContext val context: Context
 ) : ViewModel() {
 
     private fun scheduleStatusCheck(jobCardId: String) {
-        val ctx = context ?: return
+        val ctx = context
         val workRequest = OneTimeWorkRequestBuilder<JobCardStatusWorker>()
             .setInitialDelay(20, TimeUnit.MINUTES)
             .setInputData(workDataOf("JOB_CARD_ID" to jobCardId))
@@ -661,10 +661,10 @@ class JobCardListViewModel @Inject constructor(
         if (currentStatus == JobStatus.OPEN || currentStatus == JobStatus.WAITING_PARTS) {
             dao.updateStatus(jobCardId, JobStatus.IN_PROGRESS)
             try {
-                firestore?.collection("branches")?.document(job.branchId)
-                    ?.collection("jobCards")?.document(jobCardId)
-                    ?.update("status", JobStatus.IN_PROGRESS.name)
-                    ?.await()
+                firestore.collection("branches").document(job.branchId)
+                    .collection("jobCards").document(jobCardId)
+                    .update("status", JobStatus.IN_PROGRESS.name)
+                    .await()
             } catch (_: Exception) {}
         }
     }

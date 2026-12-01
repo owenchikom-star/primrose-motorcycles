@@ -28,7 +28,7 @@ class AuthViewModel @Inject constructor(
     private val auth: FirebaseAuth
 ) : ViewModel() {
 
-    private val _uiState = MutableStateFlow(AuthUiState(isAuthenticated = auth?.currentUser != null))
+    private val _uiState = MutableStateFlow(AuthUiState(isAuthenticated = auth.currentUser != null))
     val uiState: StateFlow<AuthUiState> = _uiState.asStateFlow()
 
     fun updateEmail(email: String) {
@@ -67,7 +67,7 @@ class AuthViewModel @Inject constructor(
             _uiState.update { it.copy(isLoading = true, errorMsg = null) }
             try {
                 if (state.isRegistering) {
-                    val result = auth?.createUserWithEmailAndPassword(email, password)?.await()
+                    val result = auth.createUserWithEmailAndPassword(email, password).await()
                     val user = result?.user
                     if (user != null && name.isNotBlank()) {
                         val profileUpdates = UserProfileChangeRequest.Builder()
@@ -76,7 +76,7 @@ class AuthViewModel @Inject constructor(
                         user.updateProfile(profileUpdates).await()
                     }
                 } else {
-                    auth?.signInWithEmailAndPassword(email, password)?.await()
+                    auth.signInWithEmailAndPassword(email, password).await()
                 }
                 _uiState.update { it.copy(isLoading = false, isAuthenticated = true) }
             } catch (e: Exception) {
@@ -86,7 +86,7 @@ class AuthViewModel @Inject constructor(
     }
 
     fun signOut() {
-        auth?.signOut()
+        auth.signOut()
         _uiState.update { it.copy(isAuthenticated = false, email = "", password = "", name = "") }
     }
 }

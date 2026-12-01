@@ -5,12 +5,13 @@ import androidx.room.PrimaryKey
 import java.util.UUID
 import com.google.firebase.firestore.Exclude
 import com.google.firebase.firestore.PropertyName
+import com.owen.shared.model.SharedJobCard
 
 enum class JobStatus { OPEN, IN_PROGRESS, WAITING_PARTS, DONE, COLLECTED }
 
 @Entity(tableName = "job_cards")
 data class JobCard(
-    @PrimaryKey val id: String = java.util.UUID.randomUUID().toString(),
+    @PrimaryKey val id: String = UUID.randomUUID().toString(),
 
     @get:PropertyName("jobNumber") @set:PropertyName("jobNumber")
     var jobNumber: String = "JC-${System.currentTimeMillis() % 100000}",
@@ -91,6 +92,39 @@ data class JobCard(
     constructor() : this(id = "")
     fun getStatusEnum(): JobStatus = try { JobStatus.valueOf(status) } catch (e: Exception) { JobStatus.OPEN }
 }
+
+// --- KMP BRIDGE ---
+// Android Entity -> Shared (for iOS)
+fun JobCard.toShared(): SharedJobCard {
+    return SharedJobCard(
+        id = id, jobNumber = jobNumber, branchId = branchId,
+        orderNo = orderNo, paymentType = paymentType,
+        customerName = customerName, customerAddress = customerAddress,
+        customerPhone = customerPhone, bikeModel = bikeModel,
+        bikeColor = bikeColor, bikeReg = bikeReg, mileage = mileage,
+        vinNo = vinNo, engNo = engNo,
+        customerInstructions = customerInstructions,
+        workshopNotes = workshopNotes, workshopRepairs = workshopRepairs,
+        sparesList = sparesList, finalTotal = finalTotal,
+        engineOilQty = engineOilQty, engineOilR = engineOilR, engineOilC = engineOilC,
+        gearBoxQty = gearBoxQty, gearBoxR = gearBoxR, gearBoxC = gearBoxC,
+        brakeFluidQty = brakeFluidQty, brakeFluidR = brakeFluidR, brakeFluidC = brakeFluidC,
+        airFilterR = airFilterR, airFilterC = airFilterC,
+        oilFilterR = oilFilterR, oilFilterC = oilFilterC,
+        engineCleanedR = engineCleanedR, engineCleanedC = engineCleanedC,
+        washedR = washedR, washedC = washedC,
+        serviceFeeR = serviceFeeR, serviceFeeC = serviceFeeC,
+        driver = driver, driverPhone = driverPhone,
+        sparesR = sparesR, sparesC = sparesC,
+        finalTotalR = finalTotalR, finalTotalC = finalTotalC,
+        nextServiceKms = nextServiceKms, status = status,
+        reportedIssue = reportedIssue, createdAt = createdAt,
+        checklistDone = checklistDone, quotationDone = quotationDone,
+        customerSignature = customerSignature, technician = technician
+    )
+}
+
+
 
 @Entity
 data class BikeChecklist(

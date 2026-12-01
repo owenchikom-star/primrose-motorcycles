@@ -1,19 +1,22 @@
 package com.owen.primrosemotorcycles.userInterface.auth
 
+import com.google.firebase.auth.FirebaseAuth
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
+import org.mockito.Mockito.mock
 
 class AuthViewModelTest {
 
     private lateinit var viewModel: AuthViewModel
+    private val auth: FirebaseAuth = mock(FirebaseAuth::class.java)
 
     @Before
     fun setUp() {
-        viewModel = AuthViewModel()
+        viewModel = AuthViewModel(auth)
     }
 
     @Test

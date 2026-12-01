@@ -1,5 +1,6 @@
 package com.owen.primrosemotorcycles.userInterface.jobcardList.jobcardDetails
 
+import com.google.firebase.firestore.FirebaseFirestore
 import com.owen.primrosemotorcycles.data.JobCard
 import com.owen.primrosemotorcycles.data.SparePart
 import com.owen.primrosemotorcycles.userInterface.jobcardList.FakeJobCardDao
@@ -17,6 +18,7 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Before
 import org.junit.Test
+import org.mockito.Mockito.mock
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class JobCardDetailViewModelTest {
@@ -31,7 +33,8 @@ class JobCardDetailViewModelTest {
         Dispatchers.setMain(testDispatcher)
         fakeDao = FakeJobCardDao()
         fakeSpareDao = FakeSparePartDao()
-        viewModel = JobCardDetailViewModel(fakeDao, fakeSpareDao)
+        val mockFirestore = mock(FirebaseFirestore::class.java)
+        viewModel = JobCardDetailViewModel(fakeDao, fakeSpareDao, mockFirestore)
     }
 
     @After
