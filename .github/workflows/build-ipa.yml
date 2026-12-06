@@ -24,7 +24,7 @@ jobs:
       - name: Upload XCFramework
         uses: actions/upload-artifact@v4
         with:
-          name: sharedKit-xcframework
+          name: sharedKit-framework
           path: shared/build/XCFramework/debug/
 
       - name: Build Android APK (to prove shared UI works)
