@@ -11,7 +11,7 @@ import androidx.compose.ui.Modifier
 fun JobCardListScreen() {
     Box(
         modifier = Modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         Text("Job Card List")
     }
