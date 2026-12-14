@@ -42,9 +42,7 @@ class MainActivity : ComponentActivity() {
                                 modifier = Modifier.padding(innerPadding),
                             )
                         } else {
-                            AuthScreen(
-                                onAuthenticated = { isAuthenticated = true },
-                            )
+                            AuthScreen { isAuthenticated = true }
                         }
                     }
                 }

@@ -1,30 +1,36 @@
+import org.jetbrains.kotlin.gradle.plugin.mpp.apple.XCFramework
+
 plugins {
-    alias(libs.plugins.kotlin.multiplatform)
-    alias(libs.plugins.androidLibrary)
-    alias(libs.plugins.composeMultiplatform)
-    alias(libs.plugins.kotlin.compose)
+    id("org.jetbrains.kotlin.multiplatform")
+    id("com.android.library")
+    id("org.jetbrains.compose")
+    id("org.jetbrains.kotlin.plugin.compose")
 }
 
 kotlin {
     androidTarget()
 
     val xcfName = "sharedKit"
+    val xcFramework = XCFramework(xcfName)
 
     iosX64 {
         binaries.framework {
             baseName = xcfName
+            xcFramework.add(this)
         }
     }
 
     iosArm64 {
         binaries.framework {
             baseName = xcfName
+            xcFramework.add(this)
         }
     }
 
     iosSimulatorArm64 {
         binaries.framework {
             baseName = xcfName
+            xcFramework.add(this)
         }
     }
 
@@ -61,7 +67,7 @@ kotlin {
     }
 }
 
-android {
+configure<com.android.build.api.dsl.LibraryExtension> {
     namespace = "com.owen.shared"
     compileSdk = 37
     defaultConfig {
