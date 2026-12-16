@@ -1,36 +1,30 @@
-import org.jetbrains.kotlin.gradle.plugin.mpp.apple.XCFramework
-
 plugins {
-    id("org.jetbrains.kotlin.multiplatform")
+    alias(libs.plugins.kotlin.multiplatform)
     id("com.android.library")
     id("org.jetbrains.compose")
-    id("org.jetbrains.kotlin.plugin.compose")
+    alias(libs.plugins.kotlin.compose)
 }
 
 kotlin {
     androidTarget()
 
     val xcfName = "sharedKit"
-    val xcFramework = XCFramework(xcfName)
 
     iosX64 {
         binaries.framework {
             baseName = xcfName
-            xcFramework.add(this)
         }
     }
 
     iosArm64 {
         binaries.framework {
             baseName = xcfName
-            xcFramework.add(this)
         }
     }
 
     iosSimulatorArm64 {
         binaries.framework {
             baseName = xcfName
-            xcFramework.add(this)
         }
     }
 
