@@ -1,9 +1,14 @@
 package com.owen.shared.model
 
-enum class JobStatus { OPEN, IN_PROGRESS, WAITING_PARTS, DONE, COLLECTED }
+import androidx.room.Entity
+import androidx.room.PrimaryKey
+import kotlin.time.Clock
+import kotlin.time.ExperimentalTime
 
-data class SharedJobCard(
-    val id: String = "",
+enum class JobStatus { OPEN, IN_PROGRESS, WAITING_PARTS, DONE, COLLECTED }
+@Entity(tableName = "job_cards")
+data class SharedJobCard @OptIn(ExperimentalTime::class) constructor(
+    @PrimaryKey val id: String = "",
     val jobNumber: String = "",
     val branchId: String = "germiston_main",
     val orderNo: String = "",
@@ -51,11 +56,12 @@ data class SharedJobCard(
     val nextServiceKms: String = "",
     val status: String = "OPEN",
     val reportedIssue: String = "",
-    val createdAt: Long = 0L,
+    val createdAt: Long = Clock.System.now().toEpochMilliseconds(),
     val checklistDone: Boolean = false,
     val quotationDone: Boolean = false,
     val customerSignature: String = "",
     val technician: String = "",
+    val isSynced: Boolean = false
 ) {
     fun getStatusEnum(): JobStatus = runCatching { JobStatus.valueOf(status) }.getOrDefault(JobStatus.OPEN)
 

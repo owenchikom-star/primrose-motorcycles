@@ -5,7 +5,7 @@ import com.owen.shared.model.SharedJobCard
 import com.owen.shared.ui.JobCardScreen
 
 @Suppress("unused")
-fun MainViewController() = ComposeUIViewController {
+fun mainViewController() = ComposeUIViewController {
     val job = SharedJobCard(
         id = "1",
         jobNumber = "JC-1001",

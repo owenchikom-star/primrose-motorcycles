@@ -1,7 +1,8 @@
 [versions]
-agp = "9.5.1"
-kotlin = "2.1.0"
-ksp = "2.1.0-1.0.29"
+agp = "9.5.3"
+kotlin = "2.2.10"
+kotlinxDatetime = "0.6.0"
+ksp = "2.2.10-2.0.2"
 coreKtx = "1.19.1"
 composeBom = "2024.12.01"
 room = "2.8.5"
@@ -20,9 +21,13 @@ kotlinStdlib = "2.2.10"
 kotlinTest = "2.2.10"
 compose = "1.7.3"
 androidx-activityCompose = "1.9.3"
+sqlite = "2.5.0"
 
 
 [libraries]
+kotlinx-datetime = { module = "org.jetbrains.kotlinx:kotlinx-datetime", version.ref = "kotlinxDatetime" }
+androidx-sqlite = { group = "androidx.sqlite", name = "sqlite", version.ref = "sqlite" }
+sqlite-bundled = { group = "androidx.sqlite", name = "sqlite-bundled", version.ref = "sqlite" }
 
 compose-runtime = { group = "org.jetbrains.compose.runtime", name = "runtime", version.ref = "compose" }
 compose-foundation = { group = "org.jetbrains.compose.foundation", name = "foundation", version.ref = "compose" }
@@ -92,5 +97,6 @@ kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref 
 android-kotlin-multiplatform-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
 android-lint = { id = "com.android.lint", version.ref = "agp" }
 composeMultiplatform = { id = "org.jetbrains.compose", version.ref = "compose" }
+androidx-room = {id = "androidx.room", version.ref = "room"}
 
 

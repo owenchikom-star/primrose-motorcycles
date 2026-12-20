@@ -1,8 +1,14 @@
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
     id("com.android.library")
-    id("org.jetbrains.compose")
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.ksp)
+    alias(libs.plugins.androidx.room)
+    alias(libs.plugins.composeMultiplatform)
+}
+
+room {
+    schemaDirectory("$projectDir/schemas")
 }
 
 kotlin {
@@ -37,6 +43,9 @@ kotlin {
                 implementation(libs.compose.material3)
                 implementation(libs.compose.ui)
                 implementation(libs.compose.components.resources)
+                implementation(libs.androidx.room.runtime)
+                implementation(libs.sqlite.bundled)
+                implementation(libs.kotlinx.datetime)
             }
         }
 
@@ -60,6 +69,15 @@ kotlin {
         }
     }
 }
+
+dependencies {
+    add("kspCommonMainMetadata", libs.androidx.room.compiler)
+    add("kspAndroid", libs.androidx.room.compiler)
+    add("kspIosX64", libs.androidx.room.compiler)
+    add("kspIosArm64", libs.androidx.room.compiler)
+    add("kspIosSimulatorArm64", libs.androidx.room.compiler)
+}
+
 
 configure<com.android.build.api.dsl.LibraryExtension> {
     namespace = "com.owen.shared"
