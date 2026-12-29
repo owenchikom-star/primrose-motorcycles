@@ -434,8 +434,7 @@ class JobCardListViewModel @Inject constructor(
                 _invoiceItems.value = spares.mapIndexed { index, sp ->
                     InvoiceItemUiState(
                         invoiceId = "",
-                        description = if (sp.partNumber.isNotBlank()) "${sp.partNumber} - ${sp.name}" else "SI. - ${sp.name.uppercase()}",
-                        quantity = sp.quantity.toDouble(),
+                        description = if (sp.partNumber.isNotBlank()) "${sp.partNumber} - ${sp.name}" else "SI. - ${sp.name.uppercase()}",   quantity = sp.quantity.toDouble(),
                         inclPrice = sp.unitPrice,
                         sortOrder = index + 10
                     )
