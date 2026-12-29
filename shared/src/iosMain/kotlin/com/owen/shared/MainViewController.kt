@@ -8,12 +8,18 @@ import com.owen.shared.model.getRoomDatabase
 import com.owen.shared.ui.JobCardListScreen
 import com.owen.shared.ui.JobCardScreen
 import kotlinx.coroutines.launch
+import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
+import kotlin.time.Clock
+import kotlin.time.ExperimentalTime
 
 @Suppress("unused")
 fun mainViewController() = ComposeUIViewController {
     val dao = remember { getRoomDatabase(getDatabaseBuilder()).jobCardDao() }
     val jobs by dao.getAll("germiston_main").collectAsState(initial = emptyList())
     var selected by remember { mutableStateOf<SharedJobCard?>(null) }
+    val scope = rememberCoroutineScope()
 
     LaunchedEffect(Unit) {
         if (dao.count("germiston_main") == 0) {
@@ -26,8 +32,31 @@ fun mainViewController() = ComposeUIViewController {
     }
 
     if (selected == null) {
-        JobCardListScreen(jobs = jobs, onJobClick = { selected = it })
+        Column {
+            Button(onClick = {
+                scope.launch {
+                    val n = dao.count("germiston_main") + 1001
+                    @OptIn(ExperimentalTime::class)
+                    val now = Clock.System.now().toEpochMilliseconds()
+                    dao.insert(
+                        SharedJobCard(
+                            id = now.toString(),
+                            jobNumber = "JC-$n",
+                            customerName = "New Customer $n",
+                            bikeModel = "Unknown Bike",
+                            status = "OPEN",
+                            createdAt = now
+                        )
+                    )
+                }
+            }) { Text("+ New Job") }
+
+            JobCardListScreen(jobs = jobs, onJobClick = { selected = it })
+        }
     } else {
-        JobCardScreen(selected!!)
+        Column {
+            Button(onClick = { selected = null }) { Text("< Back") }
+            JobCardScreen(selected!!)
+        }
     }
 }
