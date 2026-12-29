@@ -1,24 +1,24 @@
-name: Build Primrose IPA
-on:
-  push:
-    branches: [ main ]
-  workflow_dispatch:
-jobs:
-  build:
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          distribution: 'temurin'
-          java-version: '17'
-      - run: chmod +x gradlew
-      - name: List iOS tasks
-        run: ./gradlew :shared:tasks --all | grep -i -E "ios|framework|xcframework|link"
-      - name: Build iOS Framework
-        run: ./gradlew :shared:linkDebugFrameworkIosArm64 --stacktrace
-      - name: Upload iOS Framework
-        uses: actions/upload-artifact@v4
-        with:
-          name: sharedKit-framework
-          path: shared/build/bin/iosArm64/debugFramework/
+
+          name: Build Primrose IPA
+          on:
+            push:
+              branches: [ main ]
+            workflow_dispatch:
+          jobs:
+            build:
+              runs-on: macos-15
+              timeout-minutes: 45
+              steps:
+                - uses: actions/checkout@v4
+                - uses: actions/setup-java@v4
+                  with:
+                    distribution: 'temurin'
+                    java-version: '17'
+                - run: chmod +x gradlew
+                - name: Build iOS Framework
+                  run: ./gradlew :shared:linkDebugFrameworkIosArm64 --stacktrace
+                - name: Upload iOS Framework
+                  uses: actions/upload-artifact@v4
+                  with:
+                    name: sharedKit-framework
+                    path: shared/build/bin/iosArm64/debugFramework/
