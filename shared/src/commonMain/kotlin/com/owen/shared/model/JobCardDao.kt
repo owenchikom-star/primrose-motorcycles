@@ -12,7 +12,7 @@ interface JobCardDao {
 
     // --- GETS ---
     @Query("SELECT * FROM job_cards WHERE branchId = :branchId ORDER BY createdAt DESC")
-    fun getAll(branchId: String = "primrose_motorcycles"): Flow<List<SharedJobCard>>
+    fun getAll(branchId: String = "germiston_main"): Flow<List<SharedJobCard>>
 
     @Query("SELECT * FROM job_cards WHERE id = :id LIMIT 1")
     suspend fun getById(id: String): SharedJobCard?
