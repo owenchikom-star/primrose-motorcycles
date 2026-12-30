@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
@@ -19,7 +20,10 @@ import com.owen.primrosemotorcycles.ui.theme.PrimroseBackground
 import com.owen.primrosemotorcycles.ui.theme.PrimroseMotorcyclesTheme
 import com.owen.primrosemotorcycles.userInterface.auth.AuthScreen
 import com.owen.primrosemotorcycles.userInterface.jobcardList.JobCardSection
+import com.owen.shared.App
 import dagger.hilt.android.AndroidEntryPoint
+import com.owen.shared.databaseBuilder.getDatabaseBuilder
+import com.owen.shared.model.getRoomDatabase
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
@@ -37,10 +41,12 @@ class MainActivity : ComponentActivity() {
 
                     Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                         if (isAuthenticated) {
-                            JobCardSection(
-                                windowWidthSizeClass = windowSizeClass.widthSizeClass,
-                                modifier = Modifier.padding(innerPadding),
-                            )
+                            val dao = remember {
+                                getRoomDatabase(getDatabaseBuilder(applicationContext)).jobCardDao()
+                            }
+                            Box(modifier = Modifier.padding(innerPadding)) {
+                                App(dao)
+                            }
                         } else {
                             AuthScreen { isAuthenticated = true }
                         }
